@@ -14,3 +14,19 @@ This repository is part of the coordinated platform-control allowlist.
 - Finish with a handoff containing branch, base SHA, head SHA, tests, risks, and rollback.
 - Repositories outside the allowlist are outside scope.
 <!-- END PLATFORM-CONTROL MANAGED BLOCK -->
+
+## Risk-based SDD
+
+Choose the level from the actual diff. Reassess if scope grows. A single line can be critical.
+
+- **S** — docs, typos or an isolated fix. Verify the affected example or test and run `git diff --check`. No new spec.
+- **M** — bounded, backwards-compatible work. Put a short plan and acceptance criteria in the existing task or PR. Run affected suites and any relevant contract tests.
+- **L** — shared API/schema, provider selection or fallback, tracing privacy, authorization, persistent state, migrations or deployment. Update the relevant spec, plan and tasks, test affected consumers, run `python -m pytest -q` and document rollback. Keep platform coordination above.
+
+For UI changes only, inspect the affected state at 390×844 and 1440×900 using synthetic data. Verify layout, labels and primary action. Record screenshot locations and findings. Missing evidence means UI acceptance is pending. No browser step for library-only changes.
+
+## Code Review Rules
+
+- Require independent review only for L. A human or fresh read-only reviewer gets the original requirements, base-to-head diff and test results. Check compatibility, fallback behavior and possible data disclosure in traces. Report file, impact and reproducer for each defect.
+- Record reviewer, reviewed SHA and verdict in the PR. Resolve blockers and re-review critical edits before merge. Self-review or an unavailable reviewer cannot supply this verdict.
+- Report actual commands, outcomes and skips. These levels preserve branch protection, required checks and operator-only decisions.
